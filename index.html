@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SandboxBrawl Wiki - Character Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1035 50%, #0d1b2a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff4444;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .navbar .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #ff4444;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-right: 20px;
+            text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+        }
+        .navbar a {
+            color: #b0b0d0;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .navbar a:hover {
+            color: #ffffff;
+            background: rgba(255, 68, 68, 0.2);
+            text-shadow: 0 0 8px rgba(255, 68, 68, 0.6);
+        }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: radial-gradient(ellipse at center, rgba(255, 68, 68, 0.08) 0%, transparent 70%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff4444;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(255, 68, 68, 0.4);
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #8888aa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Character Cards */
+        .character-card {
+            background: linear-gradient(145deg, rgba(20, 20, 50, 0.9), rgba(15, 15, 35, 0.95));
+            border: 1px solid rgba(255, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s ease;
+        }
+        .character-card:hover {
+            border-color: rgba(255, 68, 68, 0.5);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .card-header h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .difficulty {
+            font-size: 1.2rem;
+            color: #ffcc00;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.4);
+        }
+        .card-description {
+            font-style: italic;
+            color: #9999bb;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+        .melee-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #ff4444;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+        .melee-info strong { color: #ff6666; }
+        /* Abilities */
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .ability-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .ability-block:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .ability-item-name {
+            font-weight: 700;
+            color: #ccccee;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+        .ability-move {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ability-move:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .move-name {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .move-details {
+            font-size: 0.88rem;
+            color: #aaaacc;
+            line-height: 1.5;
+        }
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .badge-physical { background: rgba(220, 50, 50, 0.25); color: #ff6666; border: 1px solid rgba(220, 50, 50, 0.4); }
+        .badge-magical { background: rgba(50, 100, 220, 0.25); color: #6699ff; border: 1px solid rgba(50, 100, 220, 0.4); }
+        .badge-support { background: rgba(50, 180, 80, 0.25); color: #66dd77; border: 1px solid rgba(50, 180, 80, 0.4); }
+        .badge-movement { background: rgba(220, 140, 30, 0.25); color: #ffaa44; border: 1px solid rgba(220, 140, 30, 0.4); }
+        .keybind {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            padding: 1px 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #ddddff;
+            font-family: 'Consolas', monospace;
+            margin-right: 5px;
+        }
+        .cooldown {
+            display: inline-block;
+            color: #ffcc00;
+            font-size: 0.78rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        /* Passives */
+        .passives {
+            background: rgba(100, 50, 200, 0.1);
+            border: 1px solid rgba(100, 50, 200, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .passives h4 {
+            color: #bb88ff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .passive-item {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #ccbbee;
+        }
+        .passive-item strong {
+            color: #ddaaff;
+        }
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #555577;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 40px;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { justify-content: center; }
+            .navbar .logo { margin-right: 0; width: 100%; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .card-header h2 { font-size: 1.4rem; }
+            .abilities-grid { grid-template-columns: 1fr; }
+            .character-card { padding: 20px; }
+        }
+        @media (max-width: 480px) {
+            .navbar a { font-size: 0.75rem; padding: 4px 8px; }
+            .hero h1 { font-size: 1.5rem; letter-spacing: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <span class="logo">SandboxBrawl</span>
+        <a href="#professor">Professor</a>
+        <a href="#outlaw">Outlaw</a>
+        <a href="#oldmage">Old Mage</a>
+        <a href="#bjorn">Bjorn</a>
+        <a href="#stamino">Stamino</a>
+        <a href="#banshee">Banshee</a>
+        <a href="#vampire">Vampire</a>
+        <a href="#inferno">Inferno</a>
+        <a href="#ranger">Ranger</a>
+        <a href="#prickle">Prickle</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>SandboxBrawl</h1>
+        <p>This website is goated dont question it.</p>
+    </section>
+
+    <div class="container">
+
+        <h2 style="color: #ff4444; text-align: center; font-size: 1.5rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; padding-top: 20px;">Player Made Characters</h2>
+
+        <!-- PROFESSOR -->
+        <div class="character-card" id="professor">
+            <div class="card-header">
+                <h2>Professor</h2>
+                <span class="difficulty">★★★☆☆</span>
+            </div>
+            <p class="card-description">"The scholarly fighter."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Quill &mdash; 1 heart damage, ink particles
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Old Book</div>
+                    <div class="ability-move">
+                        <div class="move-name">Knowledge</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">3s CD</span><br>
+                            Throw book 10 blocks dealing 2 hearts damage.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Study Book</div>
+                    <div class="ability-move">
+                        <div class="move-name">Lecture</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">10s CD</span><br>
+                            4x4 AoE stun for 2 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Amethyst Crystal</div>
+                    <div class="ability-move">
+                        <div class="move-name">Schema Of Learning</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            Boost damage by 20-30% for 15 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Golden Stem</div>
+                    <div class="ability-move">
+                        <div class="move-name">Critique Of Judgement</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">100s CD</span><br>
+                            Knock back enemies + create 15x15 suppress zone for 30 seconds.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Body of Knowledge:</strong> Standing still = faster cooldown reduction.</div>
+                <div class="passive-item"><strong>Analytical Mind:</strong> Stare at enemy for 5s = +10% to their cooldowns.</div>
+                <div class="passive-item"><strong>Hippocratic Corpus:</strong> +30% healing received.</div>
+            </div>
+        </div>
+
+        <h2 style="color: #ff4444; text-align: center; font-size: 1.5rem; letter-spacing: 3px; text-transform: uppercase; margin: 40px 0 30px; padding-top: 20px; border-top: 1px solid rgba(255,68,68,0.3);">Base Characters</h2>
+
+        <!-- OUTLAW -->
+        <div class="character-card" id="outlaw">
+            <div class="card-header">
+                <h2>Outlaw</h2>
+                <span class="difficulty">★★☆☆☆</span>
+            </div>
+            <p class="card-description">"A quick-witted gunslinger."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Butterfly Knife &mdash; 1 heart damage
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Six Shooter</div>
+                    <div class="ability-move">
+                        <div class="move-name">Quick Draw</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">11s reload</span><br>
+                            6 shots, 13 blocks range, 1 heart each.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Fanning</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">22s CD</span><br>
+                            Dump all remaining bullets dealing 2 hearts each.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Cowboy Hat</div>
+                    <div class="ability-move">
+                        <div class="move-name">Dodge</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">14s CD</span><br>
+                            Roll 4 blocks, invincible during roll.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Secret Stash</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            Gain Regen I + Weakness I for 7 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Bowie Knife</div>
+                    <div class="ability-move">
+                        <div class="move-name">Quick Slash</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">17s CD</span><br>
+                            Dash 3 blocks + slash dealing 2 hearts.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Lever Action Rifle</div>
+                    <div class="ability-move">
+                        <div class="move-name">Snipe</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">160s CD</span><br>
+                            0.7s charge, 30 blocks range, 15 hearts damage.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><em>None</em></div>
+            </div>
+        </div>
+
+        <!-- OLD MAGE -->
+        <div class="character-card" id="oldmage">
+            <div class="card-header">
+                <h2>Old Mage</h2>
+                <span class="difficulty">★★★★☆</span>
+            </div>
+            <p class="card-description">"Fragile but wise."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Staff &mdash; 1 heart damage, medium range beam, 2s cooldown
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Water Grimoire</div>
+                    <div class="ability-move">
+                        <div class="move-name">Freeze</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">17s CD</span><br>
+                            3s charge blizzard, then freeze enemies for 4 seconds.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Water Pulse</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">12s CD</span><br>
+                            Push beam knocking enemies 7 blocks.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Ender Heart</div>
+                    <div class="ability-move">
+                        <div class="move-name">Teleport</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">30s CD</span><br>
+                            4s charge with tentacles, then teleport to target location.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Ender Wave</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">25s CD</span><br>
+                            2.5s charge, ring closes then explodes dealing 2 hearts.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Holy Gem</div>
+                    <div class="ability-move">
+                        <div class="move-name">Mass Heal</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            6s charge green pillar, then healing vortex for 5 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Dark Grimoire</div>
+                    <div class="ability-move">
+                        <div class="move-name">Leech Zone</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">150s CD</span><br>
+                            4s charge, 15x15 dome that drains enemies and heals allies for 12 seconds.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Frail Body:</strong> +30% damage taken from all sources.</div>
+                <div class="passive-item"><strong>Old Age:</strong> Permanent Slowness I effect.</div>
+                <div class="passive-item"><strong>Magic Shield:</strong> Immune to Magical damage.</div>
+            </div>
+        </div>
+
+        <!-- BJORN -->
+        <div class="character-card" id="bjorn">
+            <div class="card-header">
+                <h2>Bjorn</h2>
+                <span class="difficulty">★☆☆☆☆</span>
+            </div>
+            <p class="card-description">"Simple. Brutal."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Hand Axe &mdash; 2 hearts damage
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Great Axe</div>
+                    <div class="ability-move">
+                        <div class="move-name">Slam</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">7s CD</span><br>
+                            Ground slam dealing 1.5 hearts with pushback.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Wild Spin</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">13s CD</span><br>
+                            5 spins dealing 2 hearts each, stationary.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Shield</div>
+                    <div class="ability-move">
+                        <div class="move-name">Pain Tolerance</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            Gain Resistance III for 10 seconds.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Heroic Inspiration</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">35s CD</span><br>
+                            Grant teammates Resistance II for 10 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Tomahawk</div>
+                    <div class="ability-move">
+                        <div class="move-name">Axe Throw</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">7s CD</span><br>
+                            Throw axe 7 blocks dealing 1 heart.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Mjolnir</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">7s CD</span><br>
+                            Throw 15 blocks, lightning strikes on hit.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Ultimate</div>
+                    <div class="ability-move">
+                        <div class="move-name">Ragnarok</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">170s CD</span><br>
+                            7s charge, 30x30 dome with lava waves and pillars for 30 seconds.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Heavy:</strong> 70% less knockback received.</div>
+                <div class="passive-item"><strong>Magic Weakness:</strong> Stunned for 1s when hit by magical damage.</div>
+            </div>
+        </div>
+
+        <!-- STAMINO -->
+        <div class="character-card" id="stamino">
+            <div class="card-header">
+                <h2>Stamino</h2>
+                <span class="difficulty">★★★★☆</span>
+            </div>
+            <p class="card-description">"Speed is everything."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Aqua Rapier &mdash; 2 hearts damage, on kill gain Speed II for 2 minutes
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Fists</div>
+                    <div class="ability-move">
+                        <div class="move-name">Flurry Of Fists</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">13s CD</span><br>
+                            15 punches in a 3x4 area dealing 1 heart per tick.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Glorious Uppercut</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">35s CD</span><br>
+                            Dash 4 blocks then uppercut dealing 3 hearts, launching enemy 10 blocks.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Old Ribbon</div>
+                    <div class="ability-move">
+                        <div class="move-name">Swap</div>
+                        <div class="move-details">
+                            <span class="keybind">Left Click</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">12s CD</span><br>
+                            Swap positions with a teammate within 20 blocks.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Air Grab</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">15s CD</span><br>
+                            Launch 10 blocks up, fall immune, shockwave on land dealing 2 hearts.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Syringe</div>
+                    <div class="ability-move">
+                        <div class="move-name">Trusted Syringe</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            Give a random buff to a teammate.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Can't Slow Down</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">60s CD</span><br>
+                            Gain Speed III for 12 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Fist</div>
+                    <div class="ability-move">
+                        <div class="move-name">Stamino</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">160s CD</span><br>
+                            Dash 10 blocks, 1.5s charge then punch dealing 10 hearts with 30 block knockback.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Rebound:</strong> Weakness debuff after potion effects end.</div>
+            </div>
+        </div>
+
+        <!-- BANSHEE -->
+        <div class="character-card" id="banshee">
+            <div class="card-header">
+                <h2>Banshee</h2>
+                <span class="difficulty">★★★☆☆</span>
+            </div>
+            <p class="card-description">"Wails from beyond."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> None &mdash; No melee weapon
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Banshee Chains</div>
+                    <div class="ability-move">
+                        <div class="move-name">Chained</div>
+                        <div class="move-details">
+                            <span class="keybind">Left Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">30s CD</span><br>
+                            3s charge, chain an enemy for 3s with bleed.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Chainmail</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">50s CD</span><br>
+                            Gain Resistance II for 15 seconds.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Soul</div>
+                    <div class="ability-move">
+                        <div class="move-name">Banshee Scream</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">14s CD</span><br>
+                            2 wide, 14 far scream that stuns and deals 1 heart.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Soul Blast</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">20s CD</span><br>
+                            Slow enemies or heal teammates.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Old Locket</div>
+                    <div class="ability-move">
+                        <div class="move-name">Ghost Zone</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">60s CD</span><br>
+                            7x7 cloud granting Levitation II for 7s + Slow Falling for 20s.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Banshee Spirit</div>
+                    <div class="ability-move">
+                        <div class="move-name">Banshee Rage</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">190s CD</span><br>
+                            Levitate 7 blocks, 3s charge then scream 5 wide 18 far dealing 9 hearts to ALL players.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Floating:</strong> Hover 1-2 blocks above ground, hold Shift to descend.</div>
+                <div class="passive-item"><strong>Ghostly:</strong> Hold Shift for 4s to become fully invisible.</div>
+            </div>
+        </div>
+
+        <!-- VAMPIRE -->
+        <div class="character-card" id="vampire">
+            <div class="card-header">
+                <h2>Vampire</h2>
+                <span class="difficulty">★★☆☆☆</span>
+            </div>
+            <p class="card-description">"Undead and hungry."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Teeth &mdash; 1.5 hearts damage, on kill gain Regen II for 4s
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Vampire Ring</div>
+                    <div class="ability-move">
+                        <div class="move-name">Bat Form</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">35s CD</span><br>
+                            Fly for 7 seconds, cannot use abilities during flight.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Ancient Blade</div>
+                    <div class="ability-move">
+                        <div class="move-name">Blood Cut</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">17s CD</span><br>
+                            1.5 self-damage, shoot blood 14 blocks dealing 2.5 hearts.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Sweep Slash</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">14s CD</span><br>
+                            5 wide slash dealing 1 heart.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Old Urn</div>
+                    <div class="ability-move">
+                        <div class="move-name">Vampire Spawn</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">40s CD</span><br>
+                            Summon zombie with 4.5 HP (friendly). When it dies, heal 3 hearts.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Blood Staff</div>
+                    <div class="ability-move">
+                        <div class="move-name">Blood Cannon</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">190s CD</span><br>
+                            9s beam, 30 blocks range, 2 hearts/tick. Frozen in place with draining bar.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Fire Weakness:</strong> Fire does double damage.</div>
+            </div>
+        </div>
+
+        <!-- INFERNO -->
+        <div class="character-card" id="inferno">
+            <div class="card-header">
+                <h2>Inferno</h2>
+                <span class="difficulty">★★★★★</span>
+            </div>
+            <p class="card-description">"Burns bright, dies fast."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Ember Fist &mdash; 1 heart fire damage, flame burst on hit
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Lava Core</div>
+                    <div class="ability-move">
+                        <div class="move-name">Magma Pool</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">14s CD</span><br>
+                            Create 4x4 lava pool for 5s dealing 1 heart/s.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Lava Bolt</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">10s CD</span><br>
+                            Molten orb 14 blocks dealing 2.5 hearts + splash damage.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Blaze Rod</div>
+                    <div class="ability-move">
+                        <div class="move-name">Infernal Stab</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">8s CD</span><br>
+                            Lunge 2 blocks dealing 2 hearts.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Rod Throw</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">12s CD</span><br>
+                            Throw rod 10 blocks dealing 1.5 hearts, ignites target.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Blaze Core</div>
+                    <div class="ability-move">
+                        <div class="move-name">Heat Aura</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">22s CD</span><br>
+                            5x5 pulse: allies gain fire resistance, enemies take 1 heart.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Solar Beam</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">28s CD</span><br>
+                            2s channel, beam 15 blocks dealing 1 heart/tick.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Ultimate</div>
+                    <div class="ability-move">
+                        <div class="move-name">Rip Out</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">200s CD</span><br>
+                            5s charge, 3 hearts self-damage, 19x19 lava pillars + fire dome dealing 2 hearts/s for 10s.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Burning Soul:</strong> Immune to fire damage.</div>
+                <div class="passive-item"><strong>Glass Cannon:</strong> +25% physical damage taken.</div>
+            </div>
+        </div>
+
+        <!-- RANGER -->
+        <div class="character-card" id="ranger">
+            <div class="card-header">
+                <h2>Ranger</h2>
+                <span class="difficulty">★★★☆☆</span>
+            </div>
+            <p class="card-description">"Never misses. Mostly."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Hunting Knife &mdash; 1 heart damage (weak)
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Longbow</div>
+                    <div class="ability-move">
+                        <div class="move-name">Piercing Shot</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">8s CD</span><br>
+                            20 blocks range, pierces first enemy, hits second for 1.5 hearts.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Rain of Arrows</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">22s CD</span><br>
+                            Arrows rain in 5x5 area dealing 1 heart each.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Quiver</div>
+                    <div class="ability-move">
+                        <div class="move-name">Net Arrow</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">15s CD</span><br>
+                            Root enemy for 2.5 seconds.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Fire Arrow</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">12s CD</span><br>
+                            Deal 2 hearts, ignite target, create fire zone.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Spyglass</div>
+                    <div class="ability-move">
+                        <div class="move-name">Mark Target</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">20s CD</span><br>
+                            Apply Glowing for 8s, target takes +20% damage.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Smoke Bomb</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">25s CD</span><br>
+                            Thick cloud, gain invisibility 3s, blind enemies.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Ancient Bow</div>
+                    <div class="ability-move">
+                        <div class="move-name">Forest Arrow</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">140s CD</span><br>
+                            2.5s charge, 3x3 arrow 17 blocks dealing 4 hearts, roots EVERYONE for 3s.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Hunting Companion:</strong> A loyal dog fights by your side. 5 hearts HP. Respawns 80s after death.</div>
+                <div class="passive-item"><strong>Nimble:</strong> Permanent Speed I.</div>
+            </div>
+        </div>
+
+        <!-- PRICKLE -->
+        <div class="character-card" id="prickle">
+            <div class="card-header">
+                <h2>Prickle</h2>
+                <span class="difficulty">★☆☆☆☆</span>
+            </div>
+            <p class="card-description">"Hug at your own risk."</p>
+            <div class="melee-info">
+                <strong>Melee:</strong> Cactus Club &mdash; 0 damage, applies Poison I for 3s
+            </div>
+            <div class="abilities-grid">
+                <div class="ability-block">
+                    <div class="ability-item-name">Needle</div>
+                    <div class="ability-move">
+                        <div class="move-name">Needle Spray</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">10s CD</span><br>
+                            Cone attack 5 blocks dealing 1.5 hearts.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Spike Wall</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="cooldown">18s CD</span><br>
+                            4 wide barrier for 5s, deals 1 heart + slow on contact.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Leaf</div>
+                    <div class="ability-move">
+                        <div class="move-name">Regrowth</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">20s CD</span><br>
+                            Heal 3 hearts over 4 seconds.
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Thorns Aura</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">28s CD</span><br>
+                            6s aura reflecting 1.5 hearts on melee attackers.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Sand</div>
+                    <div class="ability-move">
+                        <div class="move-name">Sand Throw</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="cooldown">12s CD</span><br>
+                            8 blocks range, blind for 3s (no damage).
+                        </div>
+                    </div>
+                    <div class="ability-move">
+                        <div class="move-name">Burrow</div>
+                        <div class="move-details">
+                            <span class="keybind">Shift+Right Click</span>
+                            <span class="badge badge-physical">Physical</span>
+                            <span class="badge badge-movement">Movement</span>
+                            <span class="cooldown">22s CD</span><br>
+                            Dig underground for 2s then emerge with 3x3 AoE dealing 2 hearts + launch.
+                        </div>
+                    </div>
+                </div>
+                <div class="ability-block">
+                    <div class="ability-item-name">Cactus Flower</div>
+                    <div class="ability-move">
+                        <div class="move-name">Blooming Cactus</div>
+                        <div class="move-details">
+                            <span class="keybind">Right Click Hold</span>
+                            <span class="badge badge-support">Support</span>
+                            <span class="badge badge-magical">Magical</span>
+                            <span class="cooldown">150s CD</span><br>
+                            7s charge, 14x14 poison zone with flower blocks overhead for 12s, applies Poison II.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="passives">
+                <h4>Passives</h4>
+                <div class="passive-item"><strong>Thorny Hide:</strong> Reflect 0.5 hearts to melee attackers.</div>
+                <div class="passive-item"><strong>Poison Immunity:</strong> Immune to all poison effects.</div>
+            </div>
+        </div>
+
+    </div><!-- end container -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>SandboxBrawl Wiki &mdash; A Minecraft Brawler Plugin</p>
+        <p>All characters, abilities, and stats subject to balance changes.</p>
+    </footer>
+
+</body>
+</html> 
